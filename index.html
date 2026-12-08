@@ -40,7 +40,28 @@ nav i{display:block;font-style:normal;font-size:1.3rem}
 #msgs{display:flex;flex-direction:column;gap:6px}
 .b{max-width:80%;padding:8px 13px;border-radius:18px;background:var(--you);border:1px solid var(--bd);align-self:flex-start;word-wrap:break-word;white-space:pre-wrap}
 .b.m{align-self:flex-end;background:var(--ac);color:#fff;border-color:var(--ac)}
-.b small{display:block;opacity:.65;font-size:.7rem}
+.b small{display:block;font-size:.7rem}
+.b small .t{opacity:.7}
+.tk.s{color:#8fe0ff;font-weight:bold}
+.ping.al{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+nav button{font-size:.7rem;padding:8px 2px}nav i{font-size:1.15rem}
+#gt button,#lc button{font-size:.9rem}
+.sb{display:flex;gap:10px;justify-content:center;margin:12px 0}.sb div{flex:1;max-width:170px;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px;text-align:center}
+.sb span{display:block;font-size:.8rem;color:var(--mut)}.sb b{font-size:1.4rem;color:var(--ac)}.sb .lead{border-color:var(--ac)}.sb .lead span::after{content:" 👑"}
+.ct{text-align:center;margin-top:12px}.win{text-align:center;color:var(--ac);min-height:1.5em;margin-top:10px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:400px;margin:0 auto}
+.mc{aspect-ratio:1;background:none;border:0;padding:0;font-size:2rem;perspective:600px;color:inherit}
+.mc .in{position:relative;display:block;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.mc.up .in,.mc.ok .in{transform:rotateY(180deg)}
+.mc .fr,.mc .bk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc .fr{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.mc .bk{background:var(--card);border:1px solid var(--ac);transform:rotateY(180deg)}
+.arena{position:relative;height:320px;max-width:460px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:20px;overflow:hidden}
+.h{position:absolute;font-size:2.2rem;padding:0;background:none;line-height:1}
+.xg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:0 auto}
+.xc{aspect-ratio:1;font-size:2.3rem;padding:0;background:var(--card);border:1px solid var(--bd);color:inherit}
+#cv{display:block;width:100%;max-width:460px;margin:0 auto;background:var(--card);border:1px solid var(--bd);border-radius:20px;touch-action:none}
+.li{display:flex;align-items:center;gap:10px}.li.d span{text-decoration:line-through;opacity:.55}.li button.k{background:var(--bg);color:var(--ac);border:1px solid var(--ac);padding:4px 10px}
 .bar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--bd)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .x{background:none;color:var(--mut);padding:4px 8px}
@@ -63,12 +84,18 @@ nav i{display:block;font-style:normal;font-size:1.3rem}
     <section class="pg on" id="p-home"><div class="sc">
       <div class="card"><div class="big" id="tg">0</div><div class="mut">gündür birlikteyiz (31 Ekim 2026'dan beri)</div></div>
       <button class="ping" id="ping">Seni düşünüyorum 💗</button>
+      <button class="ping al" id="alm">Sigara alarmı 🚬</button>
+      <div class="mut" id="al" style="margin:-6px 0 12px;text-align:center"></div>
       <div class="card"><div class="mut" id="om">Ruh hâli bekleniyor…</div></div>
+      <div class="card"><b>Günün sorusu</b><div id="qq" style="margin:6px 0"></div>
+        <textarea id="qa" rows="2" placeholder="Cevabın…"></textarea>
+        <button style="margin-top:8px" id="qb">Cevapla</button><div id="qr" class="mut" style="margin-top:8px"></div></div>
       <div class="card"><b>Benim ruh hâlim</b>
         <div class="mo" id="mo"></div>
         <input id="mt" maxlength="60" placeholder="İstersen bir şey yaz (yorgunum, mutluyum…)">
         <button style="margin-top:10px" id="ms">Paylaş</button></div>
       <button class="g" id="out">Çıkış yap</button>
+      <div class="mut" style="text-align:center;margin-top:14px">Sevdost v3</div>
     </div></section>
 
     <section class="pg" id="p-chat"><div class="sc" id="cs"><div id="msgs"></div></div>
@@ -83,8 +110,22 @@ nav i{display:block;font-style:normal;font-size:1.3rem}
       <input id="dd" type="date" style="margin:8px 0">
       <label class="mut"><input id="dy" type="checkbox" style="width:auto"> Her yıl tekrar etsin</label><br>
       <button style="margin:10px 0 16px" id="da">Günü ekle</button><div id="dl"></div></div></section>
+    <section class="pg" id="p-list"><div class="sc">
+      <div class="mo" id="lc"><button class="on" data-c="Yerler">📍 Yerler</button><button data-c="Filmler">🎬 Filmler</button><button data-c="Yapılacaklar">✅ Yapılacaklar</button></div>
+      <div style="display:flex;gap:8px"><input id="li" placeholder="Listeye ekle…" maxlength="80"><button id="lb">Ekle</button></div>
+      <div id="ll" style="margin-top:14px"></div></div></section>
+
+    <section class="pg" id="p-game"><div class="sc">
+      <div class="mo" id="gt"><button class="on" data-g="m">🃏 Hafıza</button><button data-g="k">❤️ Kalp</button><button data-g="x">⭕ XOX</button><button data-g="n">🎈 İğne</button></div>
+      <div class="sb" id="sb"></div>
+      <div class="gp" id="gm"><div class="mut ct" style="margin:0 0 10px">Hamle: <b id="mv">0</b></div><div class="mem" id="mg"></div><div class="win" id="mw"></div><div class="ct"><button class="g" id="mr">Yeniden başla</button></div></div>
+      <div class="gp" id="gk" hidden><div class="mut ct" style="margin:0 0 10px">Süre: <b id="kt">20</b> · Skor: <b id="ks">0</b></div><div class="arena" id="ar"></div><div class="win" id="kw">❤️ topla, 💔’den kaç!</div><div class="ct"><button id="kr">Başla</button></div></div>
+      <div class="gp" id="gx" hidden><div class="xg" id="xg"></div><div class="win" id="xw"></div><div class="ct"><button class="g" id="xr">Yeni oyun</button></div></div>
+      <div class="gp" id="gn" hidden><div class="mut ct" style="margin:0 0 10px">Süre: <b id="ns">0</b> sn · ← → / A D ya da parmakla sürükle</div><canvas id="cv" width="460" height="340"></canvas><div class="win" id="nw">Balonu iğnelerden koru 🎈</div><div class="ct"><button id="nb">Başla</button></div></div>
+      <div class="ct" style="margin-top:28px"><button class="g" id="rz">Tüm skorları sıfırla</button></div>
+    </div></section>
   </main>
-  <nav><button class="on" data-p="home"><i>🏠</i>Ana</button><button data-p="chat"><i>💬</i>Sohbet</button><button data-p="notes"><i>📝</i>Notlar</button><button data-p="days"><i>🎉</i>Günler</button></nav>
+  <nav><button class="on" data-p="home"><i>🏠</i>Ana</button><button data-p="chat"><i>💬</i>Sohbet</button><button data-p="notes"><i>📝</i>Notlar</button><button data-p="days"><i>🎉</i>Günler</button><button data-p="list"><i>📋</i>Liste</button><button data-p="game"><i>🎮</i>Oyun</button></nav>
 </div>
 <div id="toast"></div>
 
@@ -101,7 +142,7 @@ const N={B:"Batınay",H:"Hümeyra"},E={B:"batinay@sevdost.app",H:"humeyra@sevdos
 const START="2026-10-31T00:00:00",EM=["🥰","😊","🥳","😴","😔","😡","🤒","🤔"];
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),3500)};
+const toast=(m,ms=3500)=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),ms)};
 let me,you,subs=[],who="B",M={},myE="🥰",unseen=[];
 function markSeen(){if(document.hidden||!$("#p-chat").classList.contains("on"))return;unseen.forEach(r=>r.update({s:true}).catch(()=>{}));unseen=[]}
 document.addEventListener("visibilitychange",markSeen);
@@ -124,6 +165,7 @@ else auth.onAuthStateChanged(u=>{
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button,.pg").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");$("#p-"+b.dataset.p).classList.add("on");
+  window.stopG&&stopG();
   if(b.dataset.p==="chat"){$("#cs").scrollTop=1e9;markSeen()}
 });
 
@@ -138,13 +180,23 @@ function start(){
   $("#ping").onclick=async()=>{await db.collection("pings").doc(you).set({from:me,t:TS()});toast("💗 "+N[you]+"’e gönderildi")};
   let first=true;
   subs.push(db.collection("pings").doc(me).onSnapshot(d=>{if(first){first=false;return}if(d.exists&&!d.metadata.hasPendingWrites)toast("💗 "+N[you]+" seni düşünüyor")}));
+  // Sigara alarmı
+  $("#alm").onclick=async()=>{await db.collection("alarms").doc(you).set({from:me,t:TS()});toast("🚬 Alarm "+N[you]+"’e gönderildi")};
+  let f2=true;
+  subs.push(db.collection("alarms").doc(me).onSnapshot(d=>{
+    const a=d.exists?d.data({serverTimestamps:"estimate"}):null;
+    $("#al").textContent=a&&a.t?"Son sigara alarmı: "+a.t.toDate().toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" ("+N[a.from]+")":"";
+    if(f2){f2=false;return}
+    if(d.exists&&!d.metadata.hasPendingWrites){toast("🚬 Sigara alarmı! "+N[you]+" alarm gönderdi",8000);try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}}));
   // Sohbet
   subs.push(db.collection("messages").orderBy("t").limitToLast(150).onSnapshot(s=>{
     const box=$("#msgs");box.innerHTML="";unseen=[];
     s.forEach(d=>{const m=d.data({serverTimestamps:"estimate"}),mine=m.f===me,b=el("div","b"+(mine?" m":""),m.x);
       if(!mine&&!m.s)unseen.push(d.ref);
       const tm=m.t?m.t.toDate().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"";
-      b.appendChild(el("small","",tm+(mine?(m.s?" · ✓✓ Görüldü":" · ✓ Gönderildi"):"")));box.appendChild(b)});
+      const sm=el("small");sm.appendChild(el("span","t",tm));
+      if(mine)sm.appendChild(el("span","tk"+(m.s?" s":"")," · "+(m.s?"✓✓ Görüldü":"✓ Gönderildi")));
+      b.appendChild(sm);box.appendChild(b)});
     $("#cs").scrollTop=1e9;markSeen()}));
   $("#cf").onsubmit=async e=>{e.preventDefault();const x=$("#ci").value.trim();if(!x)return;$("#ci").value="";await db.collection("messages").add({f:me,x,t:TS()})};
   // Notlar
@@ -169,6 +221,80 @@ function start(){
       if(v.n!==0)r.appendChild(el("div","mut",v.n>0?"gün kaldı":"gün önce"));
       const x=el("button","x","✕");x.onclick=()=>db.collection("days").doc(v.id).delete();r.appendChild(x);
       c.appendChild(i);c.appendChild(r);l.appendChild(c)})}));
+  more();
+}
+function more(){
+  const FV=()=>firebase.firestore.FieldValue;
+  // Günün sorusu
+  const key=new Date().toLocaleDateString("sv"),Q=["En sevdiğin ortak anımız hangisi?","Bugün seni en çok ne güldürdü?","Birlikte gitmek istediğin ilk yer neresi?","Beni ilk gördüğünde ne düşündün?","Bir günlüğüne her şey serbest olsa ne yapardık?","Seninle ilgili en sevdiğim şeyi tahmin et.","Hayalindeki ortak tatil nasıl?","Bugün sana en çok iyi gelen şey neydi?","Beni anlatan üç kelime seç.","Birlikte öğrenmek istediğin bir şey var mı?","Seni en çok neyin mutlu ettiğini düşünüyorsun?","Birlikte izlediğimiz en güzel film hangisiydi?","5 yıl sonra nerede olmak istersin?","Bana hiç söylemediğin küçük bir itirafın var mı?","En sevdiğin yemeği birlikte nerede yemek isterdin?","Sence en iyi yönümüz ne?","Bugün benden istediğin küçük bir şey ne?","Çocukken hayalin neydi?","Beni en çok ne zaman özlüyorsun?","Birbirimize bir şarkı seçsek bugün hangisi olurdu?"];
+  $("#qq").textContent=Q[Math.floor(new Date(key)/864e5)%Q.length];
+  $("#qb").onclick=async()=>{const x=$("#qa").value.trim();if(!x)return;await db.collection("daily").doc(key).set({[me]:x},{merge:true});toast("Cevabın kaydedildi 💗")};
+  subs.push(db.collection("daily").doc(key).onSnapshot(d=>{const v=d.exists?d.data():{};
+    if(v[me]&&!$("#qa").value)$("#qa").value=v[me];
+    $("#qr").textContent=v[me]&&v[you]?N[you]+": "+v[you]:v[me]?N[you]+" cevaplayınca burada açılacak 🔒":v[you]?N[you]+" cevapladı! Sen de cevapla, sonra göreceksin 👀":""}));
+  // Listeler
+  let cat="Yerler",LI=[];
+  const drawL=()=>{const l=$("#ll");l.innerHTML="";const a=LI.filter(v=>v.c===cat);if(!a.length)l.appendChild(el("div","empty","Bu listede henüz bir şey yok ✨"));
+    a.forEach(v=>{const c=el("div","card li"+(v.d?" d":"")),t=el("span","",v.x),k=el("button","k",v.d?"✓":"○"),x=el("button","x","✕");t.style.flex=1;
+      k.onclick=()=>db.collection("list").doc(v.id).update({d:!v.d});x.onclick=()=>db.collection("list").doc(v.id).delete();
+      c.appendChild(k);c.appendChild(t);c.appendChild(x);l.appendChild(c)})};
+  document.querySelectorAll("#lc button").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll("#lc button").forEach(x=>x.classList.toggle("on",x===b));drawL()});
+  $("#lb").onclick=async()=>{const x=$("#li").value.trim();if(!x)return;$("#li").value="";await db.collection("list").add({x,c:cat,d:false,f:me,t:TS()})};
+  subs.push(db.collection("list").orderBy("t").onSnapshot(s=>{LI=[];s.forEach(d=>LI.push({id:d.id,...d.data()}));drawL()}));
+  // Oyunlar + ortak skor
+  let g="m",SC={};
+  const add=(k,p)=>{if(p>0)db.collection("scores").doc(k).set({[me]:FV().increment(p)},{merge:true})};
+  const sb=()=>{const s=SC[g]||{},b=s.B||0,h=s.H||0;$("#sb").innerHTML='<div class="'+(b>h?"lead":"")+'"><span>Batınay</span><b>'+b+'</b></div><div class="'+(h>b?"lead":"")+'"><span>Hümeyra</span><b>'+h+'</b></div>'};
+  subs.push(db.collection("scores").onSnapshot(s=>{SC={};s.forEach(d=>SC[d.id]=d.data());sb()}));
+  document.querySelectorAll("#gt button").forEach(b=>b.onclick=()=>{stopG();g=b.dataset.g;document.querySelectorAll("#gt button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".gp").forEach(p=>p.hidden=p.id!=="g"+g);sb()});
+  let rt=0;$("#rz").onclick=()=>{const b=$("#rz");if(!rt){b.textContent="Emin misin? Tekrar dokun 🗑️";rt=setTimeout(()=>{rt=0;b.textContent="Tüm skorları sıfırla"},4000);return}
+    clearTimeout(rt);rt=0;["m","k","x","n"].forEach(k=>db.collection("scores").doc(k).set({B:0,H:0}));b.textContent="Sıfırlandı ✓";setTimeout(()=>b.textContent="Tüm skorları sıfırla",2000)};
+  // Hafıza
+  let fl=null,lk=false,mvs=0,pr=0;
+  const mem=()=>{const e=["🌹","🧸","🍫","🌙","⭐","🎀","🦋","🍓"],a=e.concat(e).sort(()=>Math.random()-.5);fl=null;lk=false;mvs=0;pr=0;$("#mv").textContent=0;$("#mw").textContent="";$("#mg").innerHTML="";
+    a.forEach(v=>{const b=el("button","mc");b.innerHTML='<span class="in"><span class="fr">💗</span><span class="bk">'+v+'</span></span>';b.dataset.v=v;b.onclick=()=>flip(b);$("#mg").appendChild(b)})};
+  const flip=b=>{if(lk||b.classList.contains("up")||b.classList.contains("ok"))return;b.classList.add("up");if(!fl){fl=b;return}
+    mvs++;$("#mv").textContent=mvs;
+    if(fl.dataset.v===b.dataset.v){fl.classList.replace("up","ok");b.classList.replace("up","ok");fl=null;if(++pr===8){const p=Math.max(10,100-(mvs-8)*5);add("m",p);$("#mw").textContent="Harikasın! "+mvs+" hamle, +"+p+" puan 🎉"}}
+    else{lk=true;const f=fl;fl=null;setTimeout(()=>{[f,b].forEach(x=>x.classList.remove("up"));lk=false},700)}};
+  $("#mr").onclick=mem;mem();
+  // Kalp yakala
+  let ks=0,kt=20,kI,sI;
+  const kStop=()=>{clearInterval(kI);clearInterval(sI);$("#ar").innerHTML=""};
+  $("#kr").onclick=()=>{kStop();ks=0;kt=20;$("#ks").textContent=0;$("#kt").textContent=20;$("#kw").textContent="Hadi!";
+    sI=setInterval(()=>{const ar=$("#ar"),bad=Math.random()<.25,b=el("button","h",bad?"💔":"❤️");b.style.left=Math.random()*(ar.clientWidth-50)+"px";b.style.top=Math.random()*(ar.clientHeight-50)+"px";
+      b.onclick=()=>{ks+=bad?-2:1;$("#ks").textContent=ks;b.remove()};ar.appendChild(b);setTimeout(()=>b.remove(),bad?1500:1100)},450);
+    kI=setInterval(()=>{$("#kt").textContent=--kt;if(kt<=0){kStop();add("k",ks);$("#kw").textContent="Süre bitti! Skor: "+ks+(ks>0?" (+"+ks+" puan)":"")}},1000)};
+  // XOX
+  let bd,ov;const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const ck=b=>{for(const l of L)if(b[l[0]]&&b[l[0]]===b[l[1]]&&b[l[0]]===b[l[2]])return b[l[0]];return b.includes("")?null:"d"};
+  const fd=p=>{for(const l of L){const v=l.map(i=>bd[i]);if(v.filter(x=>x===p).length===2&&v.includes(""))return l[v.indexOf("")]}return -1};
+  const xd=()=>{$("#xg").innerHTML="";bd.forEach((v,i)=>{const c=el("button","xc",v);c.onclick=()=>xp(i);$("#xg").appendChild(c)})};
+  const xp=i=>{if(ov||bd[i])return;bd[i]="❤️";let r=ck(bd);
+    if(!r){let m=-1;if(Math.random()<.75){m=fd("🌹");if(m<0)m=fd("❤️");if(m<0&&!bd[4])m=4}if(m<0){const e=bd.map((v,j)=>v?-1:j).filter(j=>j>=0);m=e[Math.floor(Math.random()*e.length)]}bd[m]="🌹";r=ck(bd)}
+    xd();if(r){ov=true;if(r==="❤️"){add("x",3);$("#xw").textContent="Kazandın! +3 puan 🎉"}else if(r==="d"){add("x",1);$("#xw").textContent="Berabere +1 puan 🤝"}else $("#xw").textContent="Gül kazandı 😏 Rövanş?"}};
+  const xr=()=>{bd=Array(9).fill("");ov=false;$("#xw").textContent="Sen ❤️, ben 🌹";xd()};
+  $("#xr").onclick=xr;xr();
+  // İğne yağmuru
+  const cv=$("#cv"),cx=cv.getContext("2d"),ky={};let nRun=false,nx=230,nd=[],nT=0,nL=0,nf=0;
+  const nLoop=t=>{if(!nRun)return;const dt=Math.min(.05,(t-nL)/1000);nL=t;nT+=dt;
+    if(ky.l)nx-=320*dt;if(ky.r)nx+=320*dt;nx=Math.max(20,Math.min(440,nx));
+    if(Math.random()<dt*(2.5+nT/6))nd.push({x:8+Math.random()*444,y:-20,v:150+Math.random()*90+nT*5});
+    cx.clearRect(0,0,460,340);cx.lineWidth=1;cx.strokeStyle="#8a6272";cx.beginPath();cx.moveTo(nx,313);cx.quadraticCurveTo(nx+6,325,nx,338);cx.stroke();
+    cx.fillStyle="#e8506f";cx.beginPath();cx.ellipse(nx,290,18,23,0,0,7);cx.fill();
+    let hit=false;cx.lineWidth=2;cx.strokeStyle="#9aa0a8";cx.fillStyle="#9aa0a8";
+    nd.forEach(n=>{n.y+=n.v*dt;cx.beginPath();cx.moveTo(n.x,n.y-24);cx.lineTo(n.x,n.y);cx.stroke();
+      cx.beginPath();cx.moveTo(n.x-2.5,n.y);cx.lineTo(n.x+2.5,n.y);cx.lineTo(n.x,n.y+9);cx.fill();
+      const dx=(n.x-nx)/19,dy=(n.y+9-290)/24;if(dx*dx+dy*dy<1)hit=true});
+    nd=nd.filter(n=>n.y<360);$("#ns").textContent=Math.floor(nT);
+    if(hit){nRun=false;const p=Math.floor(nT);add("n",p);$("#nw").textContent="Pat! 💥 "+p+" saniye, +"+p+" puan";$("#nb").textContent="Tekrar oyna";return}
+    nf=requestAnimationFrame(nLoop)};
+  $("#nb").onclick=()=>{cancelAnimationFrame(nf);nRun=true;nx=230;nd=[];nT=0;nL=performance.now();$("#nw").textContent="Kaç kaç kaç! 🎈";$("#nb").textContent="Yeniden başla";nf=requestAnimationFrame(nLoop)};
+  const pm=e=>{if(!nRun)return;const r=cv.getBoundingClientRect();nx=(e.clientX-r.left)*460/r.width};
+  cv.onpointermove=pm;cv.onpointerdown=pm;
+  document.onkeydown=e=>{const k=e.key;if(k==="ArrowLeft"||k==="a"||k==="A"){ky.l=1;if(nRun)e.preventDefault()}if(k==="ArrowRight"||k==="d"||k==="D"){ky.r=1;if(nRun)e.preventDefault()}};
+  document.onkeyup=e=>{const k=e.key;if(k==="ArrowLeft"||k==="a"||k==="A")ky.l=0;if(k==="ArrowRight"||k==="d"||k==="D")ky.r=0};
+  window.stopG=()=>{kStop();nRun=false;cancelAnimationFrame(nf)};
 }
 function left(v){const t=new Date();t.setHours(0,0,0,0);const a=new Date(v.d+"T00:00:00");
   if(v.y){a.setFullYear(t.getFullYear());if(a<t)a.setFullYear(t.getFullYear()+1)}return Math.round((a-t)/864e5)}
