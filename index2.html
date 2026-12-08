@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sevdost</title>
+<style>
+:root{--bg:#fdf3f0;--card:#fff;--tx:#3b1f2a;--mut:#8f6a78;--ac:#d6385c;--ac2:#7a2a4d;--bd:#f2d5dc;--you:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#190d14;--card:#291620;--tx:#fbe8ee;--mut:#c79aab;--ac:#ff6b8b;--ac2:#e7a6c0;--bd:#47263a;--you:#291620;color-scheme:dark}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 "Trebuchet MS",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;padding:10px 16px;background:var(--ac);color:#fff}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+input,textarea{width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card);outline:none}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.logo{font-family:Georgia,serif;font-size:1.5rem;font-weight:bold;color:var(--ac)}.logo b{color:var(--ac2)}
+#login{max-width:380px;margin:0 auto;padding:12vh 24px;text-align:center}
+#login .logo{font-size:2.6rem;margin-bottom:6px}
+#lw{display:flex;gap:8px;margin:22px 0 12px}#lw button{flex:1;background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+#lw button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#le{color:var(--ac);min-height:1.5em}
+#app{display:none;flex-direction:column;height:100dvh;padding-top:env(safe-area-inset-top)}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--bd)}
+header span{color:var(--mut);font-size:.9rem}
+main{flex:1;min-height:0}
+.pg{display:none;height:100%;flex-direction:column}.pg.on{display:flex}
+.sc{flex:1;overflow-y:auto;padding:16px}
+nav{display:flex;gap:6px;border-top:1px solid var(--bd);background:var(--card);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--mut);border-radius:14px;padding:8px 4px;font-size:.8rem}
+nav button.on{background:var(--ac);color:#fff;font-weight:bold}
+nav i{display:block;font-style:normal;font-size:1.3rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.big{font-family:Georgia,serif;font-size:2.6rem;color:var(--ac);line-height:1.1}
+.mut{color:var(--mut);font-size:.9rem}
+.mo{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.mo button{background:var(--bg);border:1px solid var(--bd);font-size:1.4rem;padding:6px 10px}
+.mo button.on{border-color:var(--ac);background:var(--card)}
+.ping{width:100%;font-size:1.1rem;padding:14px;margin-bottom:12px}
+#msgs{display:flex;flex-direction:column;gap:6px}
+.b{max-width:80%;padding:8px 13px;border-radius:18px;background:var(--you);border:1px solid var(--bd);align-self:flex-start;word-wrap:break-word;white-space:pre-wrap}
+.b.m{align-self:flex-end;background:var(--ac);color:#fff;border-color:var(--ac)}
+.b small{display:block;opacity:.65;font-size:.7rem}
+.bar{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--bd)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.x{background:none;color:var(--mut);padding:4px 8px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-120px);background:var(--ac);color:#fff;padding:12px 20px;border-radius:999px;transition:transform .4s;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="logo">Sev<b>dost</b></div>
+  <p class="mut">Sadece ikimize özel.</p>
+  <div id="lw"><button class="on" data-w="B">Batınay</button><button data-w="H">Hümeyra</button></div>
+  <form id="lf"><input id="pw" type="password" placeholder="Şifre" autocomplete="current-password"><div id="le"></div><button style="width:100%">Giriş yap</button></form>
+</div>
+
+<div id="app">
+  <header><div class="logo">Sev<b>dost</b></div><span id="hi"></span></header>
+  <main>
+    <section class="pg on" id="p-home"><div class="sc">
+      <div class="card"><div class="big" id="tg">0</div><div class="mut">gündür birlikteyiz (31 Ekim 2026'dan beri)</div></div>
+      <button class="ping" id="ping">Seni düşünüyorum 💗</button>
+      <div class="card"><div class="mut" id="om">Ruh hâli bekleniyor…</div></div>
+      <div class="card"><b>Benim ruh hâlim</b>
+        <div class="mo" id="mo"></div>
+        <input id="mt" maxlength="60" placeholder="İstersen bir şey yaz (yorgunum, mutluyum…)">
+        <button style="margin-top:10px" id="ms">Paylaş</button></div>
+      <button class="g" id="out">Çıkış yap</button>
+    </div></section>
+
+    <section class="pg" id="p-chat"><div class="sc" id="cs"><div id="msgs"></div></div>
+      <form class="bar" id="cf"><input id="ci" placeholder="Mesaj yaz…" autocomplete="off"><button>Gönder</button></form></section>
+
+    <section class="pg" id="p-notes"><div class="sc">
+      <textarea id="ni" rows="3" placeholder="Ortak not yaz…"></textarea>
+      <button style="margin:10px 0 16px" id="na">Notu ekle</button><div id="nl"></div></div></section>
+
+    <section class="pg" id="p-days"><div class="sc">
+      <input id="dt" placeholder="Özel gün (yıl dönümü, doğum günü…)" maxlength="60">
+      <input id="dd" type="date" style="margin:8px 0">
+      <label class="mut"><input id="dy" type="checkbox" style="width:auto"> Her yıl tekrar etsin</label><br>
+      <button style="margin:10px 0 16px" id="da">Günü ekle</button><div id="dl"></div></div></section>
+  </main>
+  <nav><button class="on" data-p="home"><i>🏠</i>Ana</button><button data-p="chat"><i>💬</i>Sohbet</button><button data-p="notes"><i>📝</i>Notlar</button><button data-p="days"><i>🎉</i>Günler</button></nav>
+</div>
+<div id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const CFG={apiKey:"AIzaSyC91AKo5mVuwmWhHpht5dRrie-XtZAydSw",authDomain:"sevdost-5b71f.firebaseapp.com",projectId:"sevdost-5b71f",storageBucket:"sevdost-5b71f.firebasestorage.app",messagingSenderId:"284574320812",appId:"1:284574320812:web:679e95ffbecff837caf709"};
+let auth,db,initErr="";
+const TS=()=>firebase.firestore.FieldValue.serverTimestamp();
+try{firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore()}catch(x){initErr=String(x&&x.message||x)}
+const UID={"aMLuhyEVMqPLxlaCwz1fkaNaG3A3":"B","OnGobG7jp8VCCGusoVAxw17Wq5g2":"H"};
+const N={B:"Batınay",H:"Hümeyra"},E={B:"batinay@sevdost.app",H:"humeyra@sevdost.app"};
+const START="2026-10-31T00:00:00",EM=["🥰","😊","🥳","😴","😔","😡","🤒","🤔"];
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),3500)};
+let me,you,subs=[],who="B",M={},myE="🥰",unseen=[];
+function markSeen(){if(document.hidden||!$("#p-chat").classList.contains("on"))return;unseen.forEach(r=>r.update({s:true}).catch(()=>{}));unseen=[]}
+document.addEventListener("visibilitychange",markSeen);
+
+// Giriş
+document.querySelectorAll("#lw button").forEach(b=>b.onclick=()=>{who=b.dataset.w;document.querySelectorAll("#lw button").forEach(x=>x.classList.toggle("on",x===b))});
+$("#lf").onsubmit=async e=>{e.preventDefault();$("#le").textContent="";
+  try{await auth.signInWithEmailAndPassword(E[who],$("#pw").value)}catch(x){$("#le").textContent=auth?"Giriş olmadı. Şifreyi kontrol et. ("+(x.code||x.message)+")":"Bağlantı kurulamadı: "+initErr}};
+$("#out").onclick=()=>auth&&auth.signOut();
+if(!auth)$("#le").textContent="Bağlantı kurulamadı: "+(initErr||"Firebase yüklenemedi, internetini kontrol et.");
+else auth.onAuthStateChanged(u=>{
+  subs.forEach(f=>f());subs=[];
+  if(!u||!UID[u.uid]){$("#login").style.display="";$("#app").style.display="none";if(u)auth.signOut();return}
+  me=UID[u.uid];you=me==="B"?"H":"B";
+  $("#login").style.display="none";$("#app").style.display="flex";$("#hi").textContent=N[me];$("#pw").value="";
+  start();
+});
+
+// Sekmeler
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button,.pg").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");$("#p-"+b.dataset.p).classList.add("on");
+  if(b.dataset.p==="chat"){$("#cs").scrollTop=1e9;markSeen()}
+});
+
+function start(){
+  const days=Math.max(0,Math.floor((Date.now()-new Date(START))/864e5));$("#tg").textContent=days;
+  // Ruh hâli
+  $("#mo").innerHTML="";EM.forEach(e=>{const b=el("button",e===myE?"on":"",e);b.onclick=()=>{myE=e;document.querySelectorAll("#mo button").forEach(x=>x.classList.toggle("on",x===b))};$("#mo").appendChild(b)});
+  $("#ms").onclick=async()=>{await db.collection("moods").doc(me).set({e:myE,x:$("#mt").value.trim(),t:TS()});toast("Paylaşıldı "+myE)};
+  subs.push(db.collection("moods").onSnapshot(s=>{M={};s.forEach(d=>M[d.id]=d.data());const m=M[you];
+    $("#om").textContent=m?N[you]+" şu an: "+m.e+(m.x?" "+m.x:""):N[you]+" henüz ruh hâlini paylaşmadı."}));
+  // Seni düşünüyorum
+  $("#ping").onclick=async()=>{await db.collection("pings").doc(you).set({from:me,t:TS()});toast("💗 "+N[you]+"’e gönderildi")};
+  let first=true;
+  subs.push(db.collection("pings").doc(me).onSnapshot(d=>{if(first){first=false;return}if(d.exists&&!d.metadata.hasPendingWrites)toast("💗 "+N[you]+" seni düşünüyor")}));
+  // Sohbet
+  subs.push(db.collection("messages").orderBy("t").limitToLast(150).onSnapshot(s=>{
+    const box=$("#msgs");box.innerHTML="";unseen=[];
+    s.forEach(d=>{const m=d.data({serverTimestamps:"estimate"}),mine=m.f===me,b=el("div","b"+(mine?" m":""),m.x);
+      if(!mine&&!m.s)unseen.push(d.ref);
+      const tm=m.t?m.t.toDate().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"";
+      b.appendChild(el("small","",tm+(mine?(m.s?" · ✓✓ Görüldü":" · ✓ Gönderildi"):"")));box.appendChild(b)});
+    $("#cs").scrollTop=1e9;markSeen()}));
+  $("#cf").onsubmit=async e=>{e.preventDefault();const x=$("#ci").value.trim();if(!x)return;$("#ci").value="";await db.collection("messages").add({f:me,x,t:TS()})};
+  // Notlar
+  $("#na").onclick=async()=>{const x=$("#ni").value.trim();if(!x)return;$("#ni").value="";await db.collection("notes").add({f:me,x,t:TS()})};
+  subs.push(db.collection("notes").orderBy("t","desc").onSnapshot(s=>{
+    const l=$("#nl");l.innerHTML="";if(s.empty)l.appendChild(el("div","empty","Henüz not yok. İlk notu sen yaz 💌"));
+    s.forEach(d=>{const n=d.data({serverTimestamps:"estimate"}),c=el("div","card"),r=el("div","row");
+      r.appendChild(el("span","mut",N[n.f]+(n.t?" · "+n.t.toDate().toLocaleDateString("tr-TR"):"")));
+      const x=el("button","x","✕");x.onclick=()=>db.collection("notes").doc(d.id).delete();r.appendChild(x);
+      c.appendChild(r);c.appendChild(el("div","",n.x));c.lastChild.style.whiteSpace="pre-wrap";l.appendChild(c)})}));
+  // Özel günler
+  $("#da").onclick=async()=>{const x=$("#dt").value.trim(),d=$("#dd").value;if(!x||!d){toast("Başlık ve tarih gerekli");return}
+    await db.collection("days").add({f:me,x,d,y:$("#dy").checked});$("#dt").value="";$("#dd").value="";$("#dy").checked=false};
+  subs.push(db.collection("days").onSnapshot(s=>{
+    const l=$("#dl");l.innerHTML="";if(s.empty)l.appendChild(el("div","empty","Yıl dönümü, doğum günü… ilk özel günü ekle 🎉"));
+    const a=[];s.forEach(d=>a.push({id:d.id,...d.data(),n:left(d.data())}));
+    a.sort((p,q)=>(p.n<0)-(q.n<0)||Math.abs(p.n)-Math.abs(q.n));
+    a.forEach(v=>{const c=el("div","card row"),i=el("div");
+      i.appendChild(el("b","",v.x));i.appendChild(el("div","mut",new Date(v.d+"T00:00:00").toLocaleDateString("tr-TR")+(v.y?" · her yıl":"")));
+      const r=el("div");r.style.textAlign="right";
+      r.appendChild(el("div","big",v.n===0?"Bugün 🎉":Math.abs(v.n)));r.lastChild.style.fontSize="1.6rem";
+      if(v.n!==0)r.appendChild(el("div","mut",v.n>0?"gün kaldı":"gün önce"));
+      const x=el("button","x","✕");x.onclick=()=>db.collection("days").doc(v.id).delete();r.appendChild(x);
+      c.appendChild(i);c.appendChild(r);l.appendChild(c)})}));
+}
+function left(v){const t=new Date();t.setHours(0,0,0,0);const a=new Date(v.d+"T00:00:00");
+  if(v.y){a.setFullYear(t.getFullYear());if(a<t)a.setFullYear(t.getFullYear()+1)}return Math.round((a-t)/864e5)}
+</script>
+</body>
+</html>
