@@ -27,9 +27,9 @@ header span{color:var(--mut);font-size:.9rem}
 main{flex:1;min-height:0}
 .pg{display:none;height:100%;flex-direction:column}.pg.on{display:flex}
 .sc{flex:1;overflow-y:auto;padding:16px}
-nav{display:flex;border-top:1px solid var(--bd);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:10px 4px;font-size:.8rem}
-nav button.on{color:var(--ac);font-weight:bold}
+nav{display:flex;gap:6px;border-top:1px solid var(--bd);background:var(--card);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--mut);border-radius:14px;padding:8px 4px;font-size:.8rem}
+nav button.on{background:var(--ac);color:#fff;font-weight:bold}
 nav i{display:block;font-style:normal;font-size:1.3rem}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px 16px;margin-bottom:12px}
 .big{font-family:Georgia,serif;font-size:2.6rem;color:var(--ac);line-height:1.1}
@@ -102,7 +102,9 @@ const START="2026-10-31T00:00:00",EM=["🥰","😊","🥳","😴","😔","😡",
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),3500)};
-let me,you,subs=[],who="B",M={},myE="🥰";
+let me,you,subs=[],who="B",M={},myE="🥰",unseen=[];
+function markSeen(){if(document.hidden||!$("#p-chat").classList.contains("on"))return;unseen.forEach(r=>r.update({s:true}).catch(()=>{}));unseen=[]}
+document.addEventListener("visibilitychange",markSeen);
 
 // Giriş
 document.querySelectorAll("#lw button").forEach(b=>b.onclick=()=>{who=b.dataset.w;document.querySelectorAll("#lw button").forEach(x=>x.classList.toggle("on",x===b))});
@@ -122,7 +124,7 @@ else auth.onAuthStateChanged(u=>{
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button,.pg").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");$("#p-"+b.dataset.p).classList.add("on");
-  if(b.dataset.p==="chat")$("#cs").scrollTop=1e9;
+  if(b.dataset.p==="chat"){$("#cs").scrollTop=1e9;markSeen()}
 });
 
 function start(){
@@ -138,10 +140,12 @@ function start(){
   subs.push(db.collection("pings").doc(me).onSnapshot(d=>{if(first){first=false;return}if(d.exists&&!d.metadata.hasPendingWrites)toast("💗 "+N[you]+" seni düşünüyor")}));
   // Sohbet
   subs.push(db.collection("messages").orderBy("t").limitToLast(150).onSnapshot(s=>{
-    const box=$("#msgs");box.innerHTML="";
-    s.forEach(d=>{const m=d.data({serverTimestamps:"estimate"}),b=el("div","b"+(m.f===me?" m":""),m.x);
-      b.appendChild(el("small","",m.t?m.t.toDate().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):""));box.appendChild(b)});
-    $("#cs").scrollTop=1e9}));
+    const box=$("#msgs");box.innerHTML="";unseen=[];
+    s.forEach(d=>{const m=d.data({serverTimestamps:"estimate"}),mine=m.f===me,b=el("div","b"+(mine?" m":""),m.x);
+      if(!mine&&!m.s)unseen.push(d.ref);
+      const tm=m.t?m.t.toDate().toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit"}):"";
+      b.appendChild(el("small","",tm+(mine?(m.s?" · ✓✓ Görüldü":" · ✓ Gönderildi"):"")));box.appendChild(b)});
+    $("#cs").scrollTop=1e9;markSeen()}));
   $("#cf").onsubmit=async e=>{e.preventDefault();const x=$("#ci").value.trim();if(!x)return;$("#ci").value="";await db.collection("messages").add({f:me,x,t:TS()})};
   // Notlar
   $("#na").onclick=async()=>{const x=$("#ni").value.trim();if(!x)return;$("#ni").value="";await db.collection("notes").add({f:me,x,t:TS()})};
